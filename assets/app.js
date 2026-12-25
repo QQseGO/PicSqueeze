@@ -6,6 +6,8 @@
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const ZOOM_MIN = 10;
   const ZOOM_MAX = 400;
+  const QUALITY_MIN = 15;
+  const QUALITY_MAX = 95;
 
   const ID_LIST = [
     'appShell', 'aboutBtn', 'dropZone', 'addFilesTop', 'addFolderTop',
@@ -224,7 +226,7 @@
   function updateSettingsSummary() {
     const q = ui.settings.quality;
     dom.qualityValue.textContent = String(q);
-    const fill = ((q - 40) / (95 - 40)) * 100;
+    const fill = ((q - QUALITY_MIN) / (QUALITY_MAX - QUALITY_MIN)) * 100;
     dom.qualityRange.style.setProperty('--fill', `${fill}%`);
     if (dom.previewQualityRange) {
       dom.previewQualityRange.value = String(q);
@@ -235,8 +237,10 @@
       dom.qualityHelp.textContent = '高质量：启用 4:4:4 色彩采样，适合文字、产品图或需要保留边缘色彩的图片。';
     } else if (q >= 75) {
       dom.qualityHelp.textContent = '画质与体积的平衡点。默认 82；90 及以上会自动启用 4:4:4 色彩采样。';
-    } else {
+    } else if (q >= 40) {
       dom.qualityHelp.textContent = '更小体积：采用 4:2:0 色彩采样，细节会有所取舍；建议压缩后用对比预览检查。';
+    } else {
+      dom.qualityHelp.textContent = '极限压缩：体积大幅减小，但会出现明显块状失真；建议先用实时预览确认画质。';
     }
 
     const mode = ui.settings.pngMode;
@@ -260,7 +264,7 @@
   }
 
   function setQuality(value) {
-    ui.settings.quality = clamp(Math.round(Number(value) || 82), 40, 95);
+    ui.settings.quality = clamp(Math.round(Number(value) || 82), QUALITY_MIN, QUALITY_MAX);
     dom.qualityRange.value = String(ui.settings.quality);
     updateSettingsSummary();
   }

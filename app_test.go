@@ -613,12 +613,26 @@ func TestLivePreviewEndpointAndGuards(t *testing.T) {
 	}
 
 	// Bad quality -> 400.
-	req = httptest.NewRequest(http.MethodGet, "/api/live-preview?id="+id+"&q=10&pngMode=balanced&pngToJpeg=1", nil)
+	for _, badQ := range []string{"10", "14"} {
+		req = httptest.NewRequest(http.MethodGet, "/api/live-preview?id="+id+"&q="+badQ+"&pngMode=balanced&pngToJpeg=1", nil)
+		req.Header.Set("X-PicSqueeze-Token", secret)
+		rec = httptest.NewRecorder()
+		handler.ServeHTTP(rec, req)
+		if rec.Code != http.StatusBadRequest {
+			t.Fatalf("bad quality q=%s = %d, want 400", badQ, rec.Code)
+		}
+	}
+
+	// Minimum allowed quality (15) -> 200, decodable JPEG bytes.
+	req = httptest.NewRequest(http.MethodGet, "/api/live-preview?id="+id+"&q=15&pngMode=balanced&pngToJpeg=1", nil)
 	req.Header.Set("X-PicSqueeze-Token", secret)
 	rec = httptest.NewRecorder()
 	handler.ServeHTTP(rec, req)
-	if rec.Code != http.StatusBadRequest {
-		t.Fatalf("bad quality = %d, want 400", rec.Code)
+	if rec.Code != http.StatusOK {
+		t.Fatalf("min quality live preview = %d body=%s", rec.Code, rec.Body.String())
+	}
+	if _, err := stdjpeg.Decode(bytes.NewReader(rec.Body.Bytes())); err != nil {
+		t.Fatalf("min quality live preview bytes do not decode: %v", err)
 	}
 
 	// Valid live preview -> 200, JPEG bytes, no disk writes.
@@ -776,6 +790,54 @@ func TestResourceLeakGuards(t *testing.T) {
 	}
 	if _, err := os.Stat(nativePath); err != nil {
 		t.Fatalf("native file %s must remain untouched: %v", nativePath, err)
+	}
+}
+
+func TestJPEGQualityBounds(t *testing.T) {
+	dir := t.TempDir()
+	outDir := filepath.Join(dir, "out")
+	for _, tc := range []struct {
+		in   int
+		want int
+	}{
+		{14, 82},
+		{15, 15},
+		{95, 95},
+		{96, 82},
+	} {
+		got := sanitizeSettings(savedSettings{Quality: tc.in, PNGMode: "balanced", OutputDir: outDir})
+		if got.Quality != tc.want {
+			t.Fatalf("sanitizeSettings(Quality=%d) = %d, want %d", tc.in, got.Quality, tc.want)
+		}
+	}
+
+	t.Setenv("LOCALAPPDATA", filepath.Join(dir, "local"))
+	app := NewApp()
+	defer app.Close()
+	if _, err := app.ChooseOutputDir(outDir); err != nil {
+		t.Fatal(err)
+	}
+	src := filepath.Join(dir, "sample.jpg")
+	writeJPEG(t, src, 640, 480, 96)
+	if _, err := app.AddPickedFiles([]string{src}); err != nil {
+		t.Fatal(err)
+	}
+	if err := app.Start(startRequest{Quality: 14, PNGMode: "balanced"}); err == nil || !strings.Contains(err.Error(), "15-95") {
+		t.Fatalf("Start(Quality=14) err = %v, want error containing 15-95", err)
+	}
+	if err := app.Start(startRequest{Quality: 15, PNGMode: "balanced"}); err != nil {
+		t.Fatalf("Start(Quality=15) failed: %v", err)
+	}
+	st := waitRun(t, app, 20*time.Second)
+	if st.Summary.Done != 1 || st.Summary.Failed != 0 || st.Tasks[0].Status != "done" {
+		t.Fatalf("unexpected completion state at quality 15: %+v", st.Summary)
+	}
+	outBytes, err := os.ReadFile(st.Tasks[0].OutputPath)
+	if err != nil {
+		t.Fatalf("read output: %v", err)
+	}
+	if _, err := stdjpeg.Decode(bytes.NewReader(outBytes)); err != nil {
+		t.Fatalf("output at quality 15 does not decode: %v", err)
 	}
 }
 

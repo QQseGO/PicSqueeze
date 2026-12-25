@@ -159,8 +159,8 @@ func newHTTPHandler(app *App, token string) http.Handler {
 			return
 		}
 		quality, err := strconv.Atoi(q.Get("q"))
-		if err != nil || quality < 40 || quality > 95 {
-			writeJSONError(w, http.StatusBadRequest, "JPEG 质量需在 40-95 之间")
+		if err != nil || quality < minJPEGQuality || quality > maxJPEGQuality {
+			writeJSONError(w, http.StatusBadRequest, fmt.Sprintf("JPEG 质量需在 %d-%d 之间", minJPEGQuality, maxJPEGQuality))
 			return
 		}
 		pngMode := q.Get("pngMode")

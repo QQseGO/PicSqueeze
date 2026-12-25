@@ -14,6 +14,9 @@ const (
 	pngModeFast     = "fast"
 	pngModeBalanced = "balanced"
 	pngModeMax      = "max"
+
+	minJPEGQuality = 15
+	maxJPEGQuality = 95
 )
 
 type savedSettings struct {
@@ -82,7 +85,7 @@ func defaultSettings() savedSettings {
 
 func sanitizeSettings(s savedSettings) savedSettings {
 	d := defaultSettings()
-	if s.Quality < 40 || s.Quality > 95 {
+	if s.Quality < minJPEGQuality || s.Quality > maxJPEGQuality {
 		s.Quality = d.Quality
 	}
 	if !validPNGMode(s.PNGMode) {

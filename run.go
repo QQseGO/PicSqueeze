@@ -30,8 +30,8 @@ func (a *App) Start(req startRequest) error {
 	if !ok {
 		return errors.New("PNG 压缩模式无效")
 	}
-	if req.Quality < 40 || req.Quality > 95 {
-		return fmt.Errorf("JPEG 质量需在 40-95 之间，收到 %d", req.Quality)
+	if req.Quality < minJPEGQuality || req.Quality > maxJPEGQuality {
+		return fmt.Errorf("JPEG 质量需在 %d-%d 之间，收到 %d", minJPEGQuality, maxJPEGQuality, req.Quality)
 	}
 	// PNG stays lossless unless PNGToJPEG is enabled for opaque photo-like PNGs.
 	// JPEG tries a free NVJPEG/oneVPL slot and falls back to TurboJPEG.
