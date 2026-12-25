@@ -10,6 +10,23 @@ Windows 11 本地 JPG / PNG 批量压缩工具。单文件便携 EXE，无需安
 
 没有 GPU、驱动不可用、GPU 会话忙或图片不满足条件时，同一张图自动回退 CPU。
 
+## 界面预览
+
+**批量压缩完成**（实时展示节省空间、吞吐速度与逐张体积变化，支持 GPU 加速与照片型 PNG 智能转 JPG）：
+
+![PicSqueeze 批量压缩完成界面](docs/screenshots/batch-done.png)
+
+**并排画质对比预览**（直接加载实际压缩输出文件，支持同步缩放/平移与实时调节画质）：
+
+![PicSqueeze 并排画质对比预览](docs/screenshots/preview-compare.png)
+
+<details>
+<summary>查看初始主界面（拖入即压）</summary>
+
+![PicSqueeze 初始主界面](docs/screenshots/home.png)
+
+</details>
+
 ## 快速开始
 
 1. 双击 `PicSqueeze.exe`。Windows 11 通常已自带 Microsoft Edge WebView2 Runtime；若窗口无法打开，请安装或修复 WebView2 Runtime。
