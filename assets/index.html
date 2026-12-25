@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#080d18">
+  <title>PicSqueeze 瞬压</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <div id="appShell" class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img" aria-label="PicSqueeze">
+            <rect x="2" y="2" width="40" height="40" rx="12" fill="url(#brandGradient)"/>
+            <path d="M23.6 8.5 13.2 24h7.1l-1.2 11.5L30.8 19h-7.6l.4-10.5Z" fill="#09120d"/>
+            <defs>
+              <linearGradient id="brandGradient" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#D7FF77"/><stop offset=".55" stop-color="#9EF0A7"/><stop offset="1" stop-color="#5AD9FF"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <div class="brand-name">PicSqueeze <span>瞬压</span></div>
+          <div class="brand-sub">Windows 11 图片压缩工作台</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="privacy-pill">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.8 7 9.5 4.1-1.7 7-5.1 7-9.5V6l-7-3Zm-2.9 8.8 2 2 3.8-4.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          本地处理 · 图片不上传
+        </div>
+        <button id="aboutBtn" class="icon-btn" type="button" aria-label="关于 PicSqueeze" title="关于 PicSqueeze">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 10.7v5.5M12 7.3v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="content-column" aria-label="图片压缩工作区">
+        <section id="dropZone" class="hero" aria-label="添加图片区域" tabindex="0">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse-dot"></span> JPG / PNG 高速批处理</div>
+            <h1>把大图，<span class="gradient-text">压小一点。</span></h1>
+            <p class="hero-desc">批量压缩、自动摆正方向、保留 ICC 色彩，并在本地直接预览压缩后的画质。</p>
+            <div class="hero-actions">
+              <button id="addFilesTop" class="btn btn-primary btn-lg" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+                添加图片
+              </button>
+              <button id="addFolderTop" class="btn btn-secondary btn-lg" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.2h8A1.5 1.5 0 0 1 20.5 9.7v7.8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                添加文件夹
+              </button>
+              <span class="hero-hint">或把图片、文件夹拖到这里</span>
+            </div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-glow"></div>
+            <div class="art-card art-back">
+              <div class="art-thumb"></div>
+              <div class="art-lines"><i></i><i></i></div>
+              <span class="art-size">4.8 MB</span>
+            </div>
+            <div class="art-card art-front">
+              <div class="art-photo">
+                <div class="art-sun"></div>
+                <div class="art-mountain m1"></div>
+                <div class="art-mountain m2"></div>
+              </div>
+              <div class="art-lines"><i></i><i></i></div>
+              <span class="art-size art-size-small">612 KB</span>
+            </div>
+            <div class="art-bolt">
+              <svg viewBox="0 0 24 24"><path d="M13.2 2.5 5.8 13h5.1l-.7 8.5L18 10.5h-5.4l.6-8Z" fill="currentColor"/></svg>
+            </div>
+            <div class="art-tag tag-top">SIMD 加速</div>
+            <div class="art-tag tag-bottom">无损 PNG</div>
+          </div>
+        </section>
+
+        <section class="stats-grid" aria-label="压缩概览">
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">图片数量</span><span class="stat-icon"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m6.5 16 3.3-3.6 2.5 2.5 2.2-2.1 3 3.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div>
+            <strong id="statCount">0</strong>
+            <div class="stat-foot" id="statCountFoot">等待添加图片</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">原始大小</span><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M5 4.5h9l5 5v10H5v-15Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M14 4.5v5h5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div>
+            <strong id="statOriginal">—</strong>
+            <div class="stat-foot" id="statOriginalFoot">JPG + PNG 合计</div>
+          </div>
+          <div class="stat-card stat-card-accent">
+            <div class="stat-top"><span class="stat-label">已节省</span><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M12 4v15m0 0-5.5-5.5M12 19l5.5-5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+            <strong id="statSaved" class="lime-text">—</strong>
+            <div class="stat-foot" id="statSavedFoot">压缩完成后显示</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-top"><span class="stat-label">引擎速度</span><span class="stat-icon"><svg viewBox="0 0 24 24"><path d="M13 3 5.5 13.2h5l-.8 7.8L18 10.6h-5.3L13 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span></div>
+            <strong id="statSpeed">—</strong>
+            <div class="stat-foot" id="statSpeedFoot">按原图大小 / 实际耗时</div>
+          </div>
+        </section>
+
+        <section id="completionBanner" class="completion-banner" hidden aria-live="polite">
+          <div class="completion-icon">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5.5 12.5 4 4 9-9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="completion-copy">
+            <strong id="completionTitle">压缩完成</strong>
+            <span id="completionText"></span>
+          </div>
+          <button id="completionPreviewBtn" class="btn btn-secondary btn-sm" type="button">查看压缩效果</button>
+        </section>
+
+        <section class="queue-panel" aria-label="压缩队列">
+          <div class="queue-head">
+            <div>
+              <h2>压缩队列 <span id="queueCount" class="count-badge">0</span></h2>
+              <p id="queueSubtitle">添加图片后，会显示在这里</p>
+            </div>
+            <div class="queue-tools">
+              <button id="addMoreBtn" class="text-btn" type="button" hidden>+ 继续添加</button>
+              <button id="clearBtn" class="text-btn text-danger" type="button" hidden>清空列表</button>
+            </div>
+          </div>
+
+          <div id="emptyState" class="empty-state">
+            <div class="empty-art" aria-hidden="true">
+              <div class="empty-sheet sheet-back"></div>
+              <div class="empty-sheet sheet-front">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="2" fill="currentColor"/><path d="m4.5 18 4.2-4.6 3 3 3.2-3.3 4.6 4.9H4.5Z" fill="currentColor"/></svg>
+              </div>
+              <div class="empty-plus">+</div>
+            </div>
+            <strong>队列还是空的</strong>
+            <span>添加 JPG 或 PNG 图片，支持整个文件夹一起压缩。</span>
+            <div class="empty-actions">
+              <button id="emptyAddFiles" class="btn btn-primary" type="button">选择图片</button>
+              <button id="emptyAddFolder" class="btn btn-ghost" type="button">选择文件夹</button>
+            </div>
+          </div>
+
+          <div id="taskList" class="task-list" role="list"></div>
+
+          <div id="actionBar" class="action-bar" hidden>
+            <div class="action-progress">
+              <div class="progress-row">
+                <span id="progressText">准备压缩</span>
+                <span id="progressPercent" class="progress-percent">0%</span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-label="压缩进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progressTrack">
+                <div id="progressFill" class="progress-fill"></div>
+              </div>
+              <div id="progressDetail" class="progress-detail">输出到 <span id="progressOutputDir">—</span></div>
+            </div>
+            <div class="action-buttons">
+              <button id="startBtn" class="btn btn-primary btn-start" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5.5 13.2h5l-.8 7.8L18 10.6h-5.3L13 3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg>
+                <span id="startBtnLabel">开始压缩</span>
+              </button>
+              <button id="cancelBtn" class="btn btn-danger-soft" type="button" hidden>取消</button>
+              <button id="openOutputDirBtn" class="btn btn-ghost" type="button">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.2h8A1.5 1.5 0 0 1 20.5 9.7v7.8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+                打开输出文件夹
+              </button>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <aside class="sidebar" aria-label="压缩设置">
+        <section class="side-card">
+          <div class="side-heading">
+            <h2>压缩设置</h2>
+            <span class="mini-chip">实时生效</span>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <label for="qualityRange">JPG 质量</label>
+              <div class="quality-value"><output id="qualityValue" for="qualityRange">82</output><span>/ 100</span></div>
+            </div>
+            <input id="qualityRange" class="range" type="range" min="40" max="95" step="1" value="82">
+            <div class="range-marks"><span>更小</span><span>更清晰</span></div>
+            <p id="qualityHelp" class="field-help">画质与体积的平衡点。默认 82；90 及以上会自动启用 4:4:4 色彩采样。</p>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row">
+              <span class="field-label">PNG 压缩</span>
+              <span id="pngModeTag" class="tag-ok">无损 + 照片转 JPG</span>
+            </div>
+            <div id="pngModeGroup" class="segmented" role="radiogroup" aria-label="PNG 压缩模式">
+              <button class="seg-btn" type="button" role="radio" aria-checked="false" data-mode="fast">极速</button>
+              <button class="seg-btn active" type="button" role="radio" aria-checked="true" data-mode="balanced">均衡</button>
+              <button class="seg-btn" type="button" role="radio" aria-checked="false" data-mode="max">最小体积</button>
+            </div>
+            <p id="pngHelp" class="field-help">均衡：zlib 6 · 速度与体积兼顾，推荐日常使用。</p>
+            <label class="toggle-row" for="pngToJpegToggle">
+              <span class="toggle-copy">
+                <strong>照片型 PNG 智能转 JPG</strong>
+                <span>不透明照片/渲染图自动转为 JPG（画质跟随上方滑块），透明图与截图保持无损 PNG。</span>
+              </span>
+              <input id="pngToJpegToggle" class="toggle-input" type="checkbox" checked>
+              <span class="toggle-track" aria-hidden="true"><i></i></span>
+            </label>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label-row"><span class="field-label">输出位置</span></div>
+            <button id="outputDirBtn" class="path-picker" type="button" title="点击更改输出文件夹">
+              <span class="path-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.2h8A1.5 1.5 0 0 1 20.5 9.7v7.8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></span>
+              <span id="outputDirText" class="path-text">正在读取…</span>
+              <span class="path-change">更改</span>
+            </button>
+            <p class="field-help">保留来源文件夹层级；已有文件不会被覆盖，重名时自动加编号。</p>
+          </div>
+
+          <div class="safety-list">
+            <div class="safety-item">
+              <span class="safety-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5.5c0 4.4 2.9 7.8 7 9.5 4.1-1.7 7-5.1 7-9.5V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m9 12 2 2 4-4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+              <div><strong>方向与隐私</strong><span>JPG 按 EXIF 自动摆正，移除 EXIF / GPS 和注释。</span></div>
+            </div>
+            <div class="safety-item">
+              <span class="safety-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 7.5a5 5 0 0 1 4 8M12 16.5a5 5 0 0 1-4-8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <div><strong>ICC 色彩配置</strong><span>保留 JPG / PNG 的 ICC 与 sRGB 等色彩信息。</span></div>
+            </div>
+            <div class="safety-item">
+              <span class="safety-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 5 7v5c0 4 2.7 7 7 8.5 4.3-1.5 7-4.5 7-8.5V7l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M9 12h6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+              <div><strong>体积保护</strong><span>压缩后没有更小，就自动保留原图字节。</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="engine-card">
+          <div class="engine-head">
+            <span class="engine-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5.5 13.2h5l-.8 7.8L18 10.6h-5.3L13 3Z" fill="currentColor"/></svg></span>
+            <div><strong>高速引擎已就绪</strong><span id="engineThreads">正在检测 CPU…</span></div>
+          </div>
+          <ul class="engine-list">
+            <li><i></i><span id="jpegEngineLine">JPG：TurboJPEG SIMD（CPU）</span></li>
+            <li><i></i><span id="pngEngineLine">PNG：无损编码 · 照片可转 JPG</span></li>
+            <li><i></i>内存感知调度 · 多核并发</li>
+          </ul>
+          <div class="gpu-line">
+            <span class="dot-green"></span>
+            <span id="gpuStatusText">正在检测 GPU 加速…</span>
+          </div>
+          <div class="engine-foot"><span class="dot-green"></span> 所有处理都在本机完成 · 可离线使用</div>
+        </section>
+      </aside>
+    </main>
+  </div>
+
+  <div id="dropOverlay" class="drop-overlay" hidden aria-hidden="true">
+    <div class="drop-card">
+      <div class="drop-icon"><svg viewBox="0 0 24 24"><path d="M12 16V5m0 0L7.5 9.5M12 5l4.5 4.5M5 15v3.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V15" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <strong id="dropTitle">松开鼠标，添加到压缩队列</strong>
+      <span id="dropSub">支持 JPG、PNG、HEIC（转 JPG），以及包含图片的整个文件夹</span>
+    </div>
+  </div>
+
+  <div id="toastRoot" class="toast-root" aria-live="polite" aria-atomic="false"></div>
+
+  <div id="previewModal" class="modal-backdrop" hidden>
+    <div class="preview-modal" role="dialog" aria-modal="true" aria-labelledby="previewTitle">
+      <header class="preview-head">
+        <div class="preview-title-wrap">
+          <span id="previewFormat" class="format-badge jpg">JPG</span>
+          <div class="preview-title-copy">
+            <h2 id="previewTitle">图片预览</h2>
+            <p id="previewPath">—</p>
+          </div>
+        </div>
+        <button id="previewCloseBtn" class="icon-btn" type="button" aria-label="关闭预览" title="关闭 (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+
+      <div class="preview-toolbar">
+        <div id="viewModeGroup" class="segmented compact" role="radiogroup" aria-label="预览方式">
+          <button class="seg-btn active" type="button" role="radio" aria-checked="true" data-view="compare">并排对比</button>
+          <button class="seg-btn" type="button" role="radio" aria-checked="false" data-view="after">仅看压缩后</button>
+          <button class="seg-btn" type="button" role="radio" aria-checked="false" data-view="before">仅看原图</button>
+        </div>
+        <div id="liveParamsBar" class="live-params" hidden>
+          <label class="live-quality" for="previewQualityRange">
+            <span>质量</span>
+            <input id="previewQualityRange" class="range live-range" type="range" min="40" max="95" step="1" value="82" aria-label="实时预览 JPG 质量">
+            <output id="previewQualityValue" for="previewQualityRange">82</output>
+          </label>
+          <label id="previewPngToJpegWrap" class="live-toggle" for="previewPngToJpeg" hidden>
+            <input id="previewPngToJpeg" type="checkbox" checked>
+            <span>照片转 JPG</span>
+          </label>
+        </div>
+        <div class="zoom-tools">
+          <button id="zoomOutBtn" class="zoom-btn" type="button" aria-label="缩小">−</button>
+          <input id="zoomRange" class="zoom-range" type="range" min="10" max="400" step="1" value="100" aria-label="缩放比例">
+          <button id="zoomInBtn" class="zoom-btn" type="button" aria-label="放大">+</button>
+          <span id="zoomLabel" class="zoom-label">适应窗口</span>
+          <button id="zoomFitBtn" class="text-btn" type="button">适应</button>
+        </div>
+      </div>
+
+      <div id="previewMeta" class="preview-meta">
+        <span id="metaOriginal" class="meta-chip">原始大小 —</span>
+        <span id="metaOutput" class="meta-chip">压缩后 —</span>
+        <span id="metaPixels" class="meta-chip">尺寸 —</span>
+        <span id="metaSaved" class="meta-chip meta-chip-accent" hidden>已节省 —</span>
+        <span id="metaNote" class="preview-note"></span>
+      </div>
+
+      <div id="previewStage" class="preview-stage view-compare">
+        <div id="beforePane" class="compare-pane">
+          <div class="pane-top">
+            <span class="pane-label">压缩前</span>
+            <span id="beforeSize" class="pane-size">—</span>
+          </div>
+          <div id="beforeViewport" class="image-viewport">
+            <div class="image-canvas">
+              <img id="beforeImg" alt="压缩前的图片" draggable="false">
+            </div>
+          </div>
+        </div>
+        <div id="afterPane" class="compare-pane after-pane">
+          <div class="pane-top">
+            <span class="pane-label pane-label-after">压缩后</span>
+            <span id="afterSize" class="pane-size">—</span>
+            <span id="afterSaving" class="save-pill" hidden>−0%</span>
+          </div>
+          <div id="afterViewport" class="image-viewport">
+            <div class="image-canvas">
+              <img id="afterImg" alt="压缩后的图片" draggable="false">
+            </div>
+            <div id="afterPlaceholder" class="after-placeholder">
+              <span class="placeholder-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3 5.5 13.2h5l-.8 7.8L18 10.6h-5.3L13 3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+              <strong>压缩后预览会出现在这里</strong>
+              <span>先开始压缩，再回到这里对比画质与体积。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="preview-foot">
+        <div id="previewHint" class="preview-hint">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v5.5M12 7.5v.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <span>滚轮缩放、左键拖动平移（并排同步）、双击切换 1:1；缩放不会修改图片。</span>
+        </div>
+        <div class="preview-actions">
+          <button id="previewOpenFolderBtn" class="btn btn-secondary" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 7.5A1.5 1.5 0 0 1 5 6h4l2 2.2h8A1.5 1.5 0 0 1 20.5 9.7v7.8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5v-10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+            打开所在位置
+          </button>
+          <button id="previewDoneBtn" class="btn btn-primary" type="button">完成</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <div id="aboutModal" class="modal-backdrop" hidden>
+    <div class="about-modal" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <header class="about-head">
+        <div class="about-brand">
+          <span class="brand-mark small" aria-hidden="true">
+            <svg viewBox="0 0 44 44"><rect x="2" y="2" width="40" height="40" rx="12" fill="url(#aboutGradient)"/><path d="M23.6 8.5 13.2 24h7.1l-1.2 11.5L30.8 19h-7.6l.4-10.5Z" fill="#09120d"/><defs><linearGradient id="aboutGradient" x1="4" y1="4" x2="40" y2="40" gradientUnits="userSpaceOnUse"><stop stop-color="#D7FF77"/><stop offset=".55" stop-color="#9EF0A7"/><stop offset="1" stop-color="#5AD9FF"/></linearGradient></defs></svg>
+          </span>
+          <div><h2 id="aboutTitle">PicSqueeze 瞬压</h2><p id="aboutVersion">版本 —</p></div>
+        </div>
+        <button id="aboutCloseBtn" class="icon-btn" type="button" aria-label="关闭">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </header>
+      <div class="about-body">
+        <p>一个专注 JPG / PNG 的本地批量压缩工具。界面、压缩引擎与设置文件都在这台电脑上运行。</p>
+        <div class="about-grid">
+          <div><strong>JPG</strong><span>NVIDIA NVJPEG 硬解+编码；Intel oneVPL / Quick Sync 硬件编码，解码仍用 CPU。不可用时自动回退 TurboJPEG SIMD。默认质量 82，移除 EXIF/GPS，按方向摆正并保留 ICC。</span></div>
+          <div><strong>PNG</strong><span>无损重编码，始终在 CPU 上完成；极速 / 均衡 / 最小体积三档；保留 ICC、sRGB、gAMA、cHRM 色彩块。</span></div>
+          <div><strong>并行</strong><span>根据 CPU 与可用内存自动调度任务；输出写入临时文件后再原子替换，避免半截文件。</span></div>
+          <div><strong>预览</strong><span>对比的是即将保存的实际压缩文件；可并排查看、单独查看压缩后图片，并缩放检查细节。</span></div>
+        </div>
+        <div class="about-note">
+          <strong>关于速度</strong>
+          <p id="aboutSpeed">速度取决于图片内容、尺寸、批量并发数、CPU 和对比工具。基准结果与复现方式随安装包附带，不把某一台机器上的倍率当作所有电脑的保证。</p>
+        </div>
+        <div class="about-note">
+          <strong>GPU 加速</strong>
+          <p>自动检测 NVIDIA NVJPEG 与 Intel oneVPL / Quick Sync。NVIDIA 负责 JPG 解码与编码；Intel 核显负责 JPG 编码，解码仍用 CPU。GPU 会话忙、图片太小、格式特殊或驱动失败时，同一张图自动回退 CPU。PNG 始终使用 CPU 无损压缩。</p>
+        </div>
+        <div class="about-note">
+          <strong>处理范围</strong>
+          <p>APNG 动图、CMYK/YCCK 印刷用 JPEG 和超过 2 亿像素的图片会被跳过并标记原因。重复压缩同一批图片会生成新文件，不会覆盖已有输出。</p>
+        </div>
+        <p class="about-license">编解码组件：libjpeg-turbo 3.2.2（IJG / BSD / zlib 许可）、woozymasta/png（BSD 风格许可）、klauspost/compress（BSD 许可）。完整许可见随附 THIRD_PARTY_NOTICES.txt。</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

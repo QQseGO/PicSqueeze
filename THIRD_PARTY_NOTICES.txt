@@ -1,0 +1,81 @@
+PicSqueeze 1.1.0 — Third-Party Notices
+======================================
+
+PicSqueeze.exe embeds or uses the following components. Full license texts are
+provided in the licenses/ folder distributed next to this file.
+
+1. libjpeg-turbo 3.2.2 (TurboJPEG v3)
+   - Embedded as turbojpeg.dll (x64, SHA-256 37ABADC03671F400B2B53EB8B9C3284B3354FACF158169731EF19DAA9EBDBC06).
+   - Copyright (C) 2009-2026 D. R. Commander and contributors.
+   - Licenses: IJG, BSD-3-Clause, zlib. See licenses/libjpeg-turbo-LICENSE.md
+     and licenses/libjpeg-turbo-README.ijg.txt.
+   - Project: https://github.com/libjpeg-turbo/libjpeg-turbo
+
+2. github.com/woozymasta/png v1.3.0
+   - Derived from the Go standard library image/png encoder and decoder.
+   - Copyright 2009 The Go Authors; BSD-style license. See
+     licenses/woozymasta-png-LICENSE.txt.
+   - Project: https://github.com/woozymasta/png
+
+3. github.com/klauspost/compress v1.21.0
+   - DEFLATE/zlib backend used by the PNG encoder.
+   - BSD-3-Clause; see licenses/klauspost-compress-LICENSE.txt.
+   - Project: https://github.com/klauspost/compress
+
+4. github.com/jchv/go-webview2 (commit 20260205173254-56598839c808)
+   - MIT; see licenses/go-webview2-LICENSE.txt.
+   - Project: https://github.com/jchv/go-webview2
+   - Embeds Microsoft's WebView2Loader.dll from the Microsoft Edge WebView2
+     SDK. WebView2 SDK: Copyright (C) Microsoft Corporation. All rights reserved.
+     BSD-3-Clause-style terms; see licenses/WebView2-SDK-LICENSE.txt.
+   - The Microsoft Edge WebView2 Runtime itself is installed and serviced by
+     Microsoft with Windows/Edge; it is not redistributed inside PicSqueeze.exe.
+
+5. github.com/jchv/go-winloader (commit 20250406163304-c1995be93bd1)
+   - ISC license; see licenses/go-winloader-LICENSE.txt.
+   - Project: https://github.com/jchv/go-winloader
+
+6. golang.org/x/sys v0.51.0 and golang.org/x/image v0.49.0
+   - BSD-3-Clause; see licenses/golang-x-sys-LICENSE.txt and
+     licenses/golang-x-image-LICENSE.txt.
+
+7. Go standard library / runtime (Go 1.26.4)
+   - Copyright 2009 The Go Authors. BSD-3-Clause; see licenses/go-LICENSE.txt.
+   - https://go.dev/
+
+8. NVIDIA NVJPEG 12.4.0.76 and NVIDIA CUDA Runtime 12.4.127
+   - Embedded as nvjpeg64_12.dll and cudart64_12.dll for the optional NVIDIA
+     JPEG GPU path. Copyright (C) NVIDIA Corporation. Distributed under the
+     NVIDIA CUDA Toolkit End User License Agreement; see
+     licenses/NVIDIA-CUDA-EULA.txt.
+   - The NVIDIA display driver (nvcuda.dll) is supplied by NVIDIA and is not
+     redistributed inside PicSqueeze.exe.
+   - https://developer.nvidia.com/nvjpeg
+
+9. Intel oneVPL dispatcher 2.7 (onevpl.runtime.win-x64 2023.1.0.43419)
+   - Embedded as vplruntime/libvpl.dll. Copyright (c) 2020 Intel Corporation.
+     MIT license; see licenses/oneVPL-LICENSE.txt. Third-party program notices:
+     licenses/oneVPL-third-party-programs.txt. https://github.com/intel/libvpl
+   - The Quick Sync implementation (libmfx64-gen.dll) is supplied by the Intel
+     graphics driver and is not redistributed inside PicSqueeze.exe.
+   - The optional test-only oneVPL CPU reference implementation
+     (libvplswref64.dll) is used only during development verification and is
+     not distributed with PicSqueeze.
+
+10. Microsoft Visual C++ Runtime 14.x (app-local, from the Intel oneVPL
+    runtime package)
+    - Embedded as vplruntime/msvcp140*.dll, vcruntime140*.dll, and concrt140.dll.
+      Copyright (C) Microsoft Corporation. Redistribution is covered by the
+      Microsoft Visual Studio license terms;
+      https://visualstudio.microsoft.com/license-terms/
+    - Required only when the Intel oneVPL dispatcher loads; they are extracted
+      into the same app-local runtime folder.
+
+11. PicSqueeze oneVPL helper (psvpl.dll)
+    - Built from native/psvpl.c in this repository under the project's MIT
+      license.
+
+Build-only tooling not redistributed in the executable: go-winres v0.3.3
+(used to embed the icon, manifest, and version resources), Playwright and
+Microsoft Edge (UI and end-to-end tests), Python and Pillow (benchmark baseline),
+Zig (compiles the oneVPL helper).
